@@ -1,11 +1,13 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
 cc_library(
     name = "prelude",
     hdrs = ["prelude.hpp"],
     visibility = ["//visibility:public"],
     deps = [
-        "@fmt//:fmt",
-        "@spdlog//:spdlog",
-    ]
+        "@fmt",
+        "@spdlog",
+    ],
 )
 
 cc_test(

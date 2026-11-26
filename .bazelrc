@@ -4,3 +4,5 @@ build --cxxopt=-Werror
 build --cxxopt=-Wextra
 build:debug --cxxopt=-g
 build:debug --cxxopt=-O0
+common --enable_platform_specific_config
+build:macos --macos_minimum_os=14.0

@@ -281,4 +281,14 @@ template <typename Collection> Collection transpose(Collection &orig) {
 
 template <typename R> auto pairwise(R &&r) { return rv::zip(r, std::ranges::drop_view(r, 1)); }
 
+struct enumerate_fn : std::ranges::range_adaptor_closure<enumerate_fn> {
+    template <std::ranges::viewable_range R>
+    constexpr auto operator()(R&& r) const {
+        return std::views::zip(std::views::iota(0uz), std::forward<R>(r));
+    }
+};
+
+inline constexpr enumerate_fn enumerate{};
+
+
 } // namespace prelude

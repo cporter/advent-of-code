@@ -25,12 +25,12 @@ TEST(PreludeTest, TestZip) {
 TEST(PreludeTest, TestEnumerate) {
     std::vector<int> all5 = {5, 5, 5, 5, 5};
     int total = 0;
-    for (auto [a, b] : rv::enumerate(all5)) {
+    for (auto [a, b] : prelude::enumerate(all5)) {
         total += a * b;
     }
 
     total = 0;
-    for (auto [a, b] : all5 | rv::enumerate) {
+    for (auto [a, b] : all5 | prelude::enumerate) {
         total += a * b;
     }
     EXPECT_EQ(total, 5 + 10 + 15 + 20);
@@ -41,7 +41,7 @@ TEST(PreludeTest, TestPairwise) {
     std::vector<std::pair<int, int>> expected{{1, 2}, {2, 3}, {3, 4}, {4, 5}};
 
     auto p = prelude::pairwise(stuff);
-    int count = 0;
+    size_t count = 0;
     for (auto [r, e] : rv::zip(p, expected)) {
         ++count;
         EXPECT_EQ(std::get<0>(r), std::get<0>(e));

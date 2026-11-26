@@ -1,14 +1,29 @@
 load("//bzl:aoc.bzl", "aoc")
 
 aoc(1)
+
 aoc(2)
+
 aoc(3)
+
 aoc(4)
+
 aoc(5)
+
 aoc(6)
+
 aoc(7)
+
 aoc(8)
+
 aoc(9)
-aoc(10, linkopts = ["-lz3"])
+
+# commented out for now because I don't want to fuss with z3.
+# aoc(
+#     10,
+#     linkopts = ["-lz3"],
+# )
+
 aoc(11)
+
 aoc(12)

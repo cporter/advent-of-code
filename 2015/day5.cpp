@@ -17,7 +17,8 @@ bool isNice1(std::string_view s) {
     }
     // has at least one repeated char
     return 0 < std::ranges::distance(prelude::pairwise(s)
-                                     | rv::filter([](auto p) { return p.first == p.second; }));
+                                     | rv::filter([](auto p) {
+                                        auto [a, b] = p; return a == b; }));
 }
 
 bool repeatSpaced(std::string_view s) {

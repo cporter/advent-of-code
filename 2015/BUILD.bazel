@@ -1,8 +1,16 @@
 load("//bzl:aoc.bzl", "aoc")
 
 aoc(1)
+
 aoc(2)
+
 aoc(3)
-aoc(4, linkopts=["-lssl", "-lcrypto"])
+
+aoc(
+    4,
+    deps = ["@boost.hash2"],
+)
+
 aoc(5)
+
 aoc(6)

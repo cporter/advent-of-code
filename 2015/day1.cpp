@@ -16,7 +16,7 @@ int part1(const std::string &line) {
 
 int part2(const std::string &line) {
     int state = 0;
-    for (auto [idx, ch] : rv::enumerate(line)) {
+    for (auto [idx, ch] : prelude::enumerate(line)) {
         switch (ch) {
         case '(':
             ++state;

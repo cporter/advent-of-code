@@ -25,7 +25,7 @@ int roboHouses(const std::vector<coord> &moves) {
     std::set<coord> seen;
     coord s{0, 0}, r{0, 0};
     seen.insert(s);
-    for (auto [idx, m] : rv::enumerate(moves)) {
+    for (auto [idx, m] : prelude::enumerate(moves)) {
         if (idx % 2 == 0) {
             s = s + m;
             seen.insert(s);
