@@ -1,4 +1,4 @@
-load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 
 rust_library(
     name = "prelude_rs",
@@ -11,4 +11,9 @@ rust_library(
         "@crates//:pathfinding",
         "@crates//:rustc-hash",
     ],
+)
+
+rust_test(
+    name = "prelude_rs_test",
+    crate = ":prelude_rs",
 )
