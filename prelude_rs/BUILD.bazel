@@ -1,0 +1,14 @@
+load("@rules_rust//rust:defs.bzl", "rust_library")
+
+rust_library(
+    name = "prelude_rs",
+    srcs = ["prelude.rs"],
+    crate_name = "prelude_rs",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:anyhow",
+        "@crates//:itertools",
+        "@crates//:pathfinding",
+        "@crates//:rustc-hash",
+    ],
+)
