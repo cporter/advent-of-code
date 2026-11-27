@@ -1,0 +1,14 @@
+{
+	"authors": [
+		"Corey Porter"
+	],
+	"copyright": "Copyright © 2023, Corey Porter",
+	"dependencies": {
+		"libaoc": {
+			"path": "../libaoc"
+		}
+	},
+	"description": "AOC2023 day 1",
+	"license": "MIT",
+	"name": "day1"
+}
