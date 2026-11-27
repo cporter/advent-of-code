@@ -9,25 +9,25 @@ use winnow::{
 
 use prelude_rs::*;
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 enum ShiftOp {
     LShift,
     RShift,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 enum BitwiseOp {
     And,
     Or,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 enum Operand {
     Source(String),
     Value(u16),
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 enum Instruction {
     Value(u16),
     Source(String),
@@ -44,7 +44,7 @@ enum Instruction {
     },
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 struct Assignment {
     target: String,
     instruction: Instruction,
