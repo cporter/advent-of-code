@@ -18,10 +18,6 @@ def aoc_rs(day, deps = []):
         srcs = [src],
         deps = [
             "//prelude_rs",
-            "@crates//:anyhow",
-            "@crates//:itertools",
-            "@crates//:regex",
-            "@crates//:rustc-hash",
         ] + deps,
     )
 
