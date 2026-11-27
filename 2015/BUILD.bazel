@@ -15,4 +15,12 @@ aoc(5)
 
 aoc(6)
 
-aoc_rs(7, deps = ["@crates//:winnow",])
+aoc_rs(
+    7,
+    deps = ["@crates//:winnow"],
+)
+
+aoc_rs(
+    8,
+    deps = ["@crates//:winnow"],
+)
