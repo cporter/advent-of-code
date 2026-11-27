@@ -1,4 +1,4 @@
-load("//bzl:aoc.bzl", "aoc")
+load("//bzl:aoc.bzl", "aoc", "aoc_rs")
 
 aoc(1)
 
@@ -14,3 +14,5 @@ aoc(
 aoc(5)
 
 aoc(6)
+
+aoc_rs(7, deps = ["@crates//:winnow",])

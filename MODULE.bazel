@@ -1,3 +1,8 @@
+bazel_dep(
+    name = "rules_license",
+    version = "1.0.0",
+)
+
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 # Must be registered before rules_cc so Bazel selects the Apple C++ toolchain on macOS
@@ -26,6 +31,7 @@ crate.spec(package = "itertools", version = "0.14")
 crate.spec(package = "pathfinding", version = "4.14")
 crate.spec(package = "regex", version = "1.11")
 crate.spec(package = "rustc-hash", version = "2.1")
+crate.spec(package = "winnow", version = "0.7")
 crate.from_specs(
     name = "crates",
 )
