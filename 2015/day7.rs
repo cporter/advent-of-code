@@ -146,23 +146,38 @@ impl Evaluator {
         }
     }
 
-    fn evaluate_operand(&mut self, operand: &Operand) -> Result<u16> {
-        match operand {
-            Operand::Value(value) => Ok(*value),
-            Operand::Source(source) => self.evaluate(source),
+    fn evaluate(&mut self, target: &str) -> Result<u16> {
+        let Self { circuit, cache } = self;
+
+        if let Some(value) = cache.get(target) {
+            return Ok(*value);
         }
+
+        let instruction = circuit
+            .get(target)
+            .with_context(|| format!("Unknown target: {}", target))?;
+
+        let value = Self::evaluate_instruction(instruction, circuit, cache)?;
+
+        cache.insert(target.to_string(), value);
+
+        Ok(value)
     }
 
-    fn evaluate_instruction(&mut self, instruction: &Instruction) -> Result<u16> {
+    fn evaluate_instruction(
+        instruction: &Instruction,
+        circuit: &Circuit,
+        cache: &mut HashMap<String, u16>,
+    ) -> Result<u16> {
         match instruction {
             Instruction::Value(value) => Ok(*value),
 
-            Instruction::Source(source) => self.evaluate(source),
+            Instruction::Source(source) => Self::evaluate_with(source, circuit, cache),
 
-            Instruction::Not(source) => Ok(!self.evaluate(source)?),
+            Instruction::Not(source) => Ok(!Self::evaluate_with(source, circuit, cache)?),
 
             Instruction::Shift { source, amount, op } => {
-                let value = self.evaluate(source)?;
+                let value = Self::evaluate_with(source, circuit, cache)?;
                 let shift = u32::from(*amount);
 
                 match op {
@@ -173,8 +188,8 @@ impl Evaluator {
             }
 
             Instruction::Bitwise { lhs, rhs, op } => {
-                let lhs = self.evaluate_operand(lhs)?;
-                let rhs = self.evaluate_operand(rhs)?;
+                let lhs = Self::evaluate_operand(lhs, circuit, cache)?;
+                let rhs = Self::evaluate_operand(rhs, circuit, cache)?;
 
                 match op {
                     BitwiseOp::And => Ok(lhs & rhs),
@@ -184,20 +199,34 @@ impl Evaluator {
         }
     }
 
-    fn evaluate(&mut self, target: &str) -> Result<u16> {
-        if let Some(value) = self.cache.get(target) {
+    fn evaluate_operand(
+        operand: &Operand,
+        circuit: &Circuit,
+        cache: &mut HashMap<String, u16>,
+    ) -> Result<u16> {
+        match operand {
+            Operand::Value(value) => Ok(*value),
+            Operand::Source(source) => Self::evaluate_with(source, circuit, cache),
+        }
+    }
+
+    fn evaluate_with(
+        target: &str,
+        circuit: &Circuit,
+        cache: &mut HashMap<String, u16>,
+    ) -> Result<u16> {
+        if let Some(value) = cache.get(target) {
             return Ok(*value);
         }
 
-        let instruction = self
-            .circuit
+        let instruction = circuit
             .get(target)
-            .with_context(|| format!("Unknown target: {}", target))?
-            .clone();
+            .with_context(|| format!("Unknown target: {}", target))?;
 
-        let value = self.evaluate_instruction(&instruction)?;
+        let value = Self::evaluate_instruction(instruction, circuit, cache)?;
 
-        self.cache.insert(target.to_string(), value);
+        cache.insert(target.to_string(), value);
+
         Ok(value)
     }
 }
