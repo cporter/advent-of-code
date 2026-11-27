@@ -1,12 +1,5 @@
 # Advent of Code
 
-This started out as 2025, but I think I'm just going to do all
-of AOC in C++ from here on out. Why not. Use the daily driver.
-
-Some of these programs require system -dev libraries. Off the
-top of my head, it's
-
-* `libz3-dev` for 2025 day 10
-
-So, you know, install on your own in the usual way.
-
+Putting all of my AOC in one place. Not all of this has been Bazel-ified
+yet. 2021-2024 probably never will. (2021 in particular.) None of this is
+high-quality work.
