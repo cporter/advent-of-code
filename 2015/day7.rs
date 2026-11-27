@@ -142,7 +142,7 @@ impl Evaluator {
     fn new(circuit: Circuit) -> Self {
         Self {
             circuit,
-            cache: HashMap::new(),
+            cache: Cache::new(),
         }
     }
 
