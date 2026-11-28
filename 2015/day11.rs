@@ -93,16 +93,16 @@ mod tests {
 
     #[test]
     fn test_seq() {
-        let mal1: Vec<u8> = "vzbxmlkk".chars().map(|c| c as u8).collect();
-        let good1: Vec<u8> = "vzbxklmk".chars().map(|c| c as u8).collect();
+        let mal1: Passwd = *b"vzbxmlkk";
+        let good1: Passwd = *b"vzbxklmk";
         assert_eq!(has_seq(&mal1), false, "should be false: {:?}", mal1);
         assert_eq!(has_seq(&good1), true, "should be true: {:?}", good1);
     }
 
     #[test]
     fn test_two_pairs() {
-        let mal1: Vec<u8> = "vzbxmlkk".chars().map(|c| c as u8).collect();
-        let good1: Vec<u8> = "vvzbkklmk".chars().map(|c| c as u8).collect();
+        let mal1: Passwd = *b"vzbxmlkk";
+        let good1: Passwd = *b"vvzkklmk";
         assert_eq!(has_two_pairs(&mal1), false, "should be false: {:?}", mal1);
         assert_eq!(has_two_pairs(&good1), true, "should be true: {:?}", good1);
     }
