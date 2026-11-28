@@ -11,6 +11,7 @@ fn walk(value: &Value, ignore_red: &IgnoreRed) -> i64 {
     let mut sum: i64 = 0;
     match value {
         Value::Number(n) => sum = n.as_i64().unwrap(),
+
         Value::Array(arr) => {
             for item in arr {
                 sum += walk(item, ignore_red);
@@ -29,6 +30,7 @@ fn walk(value: &Value, ignore_red: &IgnoreRed) -> i64 {
                 }
             }
         }
+
         _ => {}
     }
     sum
