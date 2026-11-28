@@ -29,3 +29,5 @@ aoc_rs(
     9,
     deps = ["@crates//:petgraph"],
 )
+
+aoc_rs(10)
