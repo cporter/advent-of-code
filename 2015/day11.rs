@@ -1,29 +1,32 @@
 use prelude_rs::*;
 
-fn increment(input: &Vec<char>, sindex: usize) -> Vec<char> {
+const ZED: u8 = 'z' as u8;
+const AAA: u8 = 'a' as u8;
+
+fn increment(input: &Vec<u8>, sindex: usize) -> Vec<u8> {
     let mut chars = input.clone();
     for i in (0..=sindex).rev() {
-        if chars[i] == 'z' {
-            chars[i] = 'a'
+        if chars[i] == ZED {
+            chars[i] = AAA
         } else {
-            chars[i] = (chars[i] as u8 + 1) as char;
+            chars[i] += 1;
             break;
         }
     }
     chars
 }
 
-fn has_seq(chars: &Vec<char>) -> bool {
-    for window in chars.windows(3) {
-        if window[1] as u8 == 1 + (window[0] as u8) && window[2] as u8 == 1 + (window[1] as u8) {
+fn has_seq(passwd: &Vec<u8>) -> bool {
+    for window in passwd.windows(3) {
+        if window[1] == 1 + window[0] && window[2] == 1 + window[1] {
             return true;
         }
     }
     return false;
 }
 
-fn has_two_pairs(chars: &Vec<char>) -> bool {
-    chars
+fn has_two_pairs(passwd: &Vec<u8>) -> bool {
+    passwd
         .into_iter()
         .chunk_by(|c| *c)
         .into_iter()
@@ -33,16 +36,16 @@ fn has_two_pairs(chars: &Vec<char>) -> bool {
         > 1
 }
 
-const DISALLOWED: [char; 3] = ['i', 'j', 'o'];
-fn has_disallowed_letters(chars: &Vec<char>) -> bool {
-    DISALLOWED.iter().any(|c| chars.contains(c))
+const DISALLOWED: [u8; 3] = ['i' as u8, 'j' as u8, 'o' as u8];
+fn has_disallowed_letters(passwd: &Vec<u8>) -> bool {
+    DISALLOWED.iter().any(|c| passwd.contains(c))
 }
 
-fn is_cromulent_password(passwd: &Vec<char>) -> bool {
+fn is_cromulent_password(passwd: &Vec<u8>) -> bool {
     has_seq(passwd) && has_two_pairs(passwd) && !has_disallowed_letters(passwd)
 }
 
-fn next_passwd(passwd: Vec<char>) -> Option<Vec<char>> {
+fn next_passwd(passwd: Vec<u8>) -> Option<Vec<u8>> {
     return std::iter::successors(Some(passwd), |x| Some(increment(x, 7)))
         .filter(|p| is_cromulent_password(p))
         .next();
@@ -54,19 +57,25 @@ fn main() -> Result<()> {
         .map(String::from)
         .next()
         .ok_or_else(|| anyhow::anyhow!("No input lines"))?;
-    let passwd0: Vec<char> = input.chars().collect();
+    let passwd0: Vec<u8> = input.chars().map(|c| c as u8).collect();
 
-    let passwd1: Vec<char> =
+    let passwd1: Vec<u8> =
         next_passwd(passwd0).ok_or_else(|| anyhow::anyhow!("Whoa no next password?"))?;
 
-    println!("part 1: {}", passwd1.iter().collect::<String>());
+    println!(
+        "part 1: {}",
+        passwd1.iter().map(|c| *c as char).collect::<String>()
+    );
 
-    let passwd1n: Vec<char> = increment(&passwd1, 7);
+    let passwd1n: Vec<u8> = increment(&passwd1, 7);
 
-    let passwd2: Vec<char> =
+    let passwd2: Vec<u8> =
         next_passwd(passwd1n).ok_or_else(|| anyhow::anyhow!("Again, no net password?"))?;
 
-    println!("part 2: {}", passwd2.iter().collect::<String>());
+    println!(
+        "part 2: {}",
+        passwd2.iter().map(|c| *c as char).collect::<String>()
+    );
 
     Ok(())
 }
@@ -77,16 +86,16 @@ mod tests {
 
     #[test]
     fn test_seq() {
-        let mal1: Vec<char> = "vzbxmlkk".chars().collect();
-        let good1: Vec<char> = "vzbxklmk".chars().collect();
+        let mal1: Vec<u8> = "vzbxmlkk".chars().map(|c| c as u8).collect();
+        let good1: Vec<u8> = "vzbxklmk".chars().map(|c| c as u8).collect();
         assert_eq!(has_seq(&mal1), false, "should be false: {:?}", mal1);
         assert_eq!(has_seq(&good1), true, "should be true: {:?}", good1);
     }
 
     #[test]
     fn test_two_pairs() {
-        let mal1: Vec<char> = "vzbxmlkk".chars().collect();
-        let good1: Vec<char> = "vvzbkklmk".chars().collect();
+        let mal1: Vec<u8> = "vzbxmlkk".chars().map(|c| c as u8).collect();
+        let good1: Vec<u8> = "vvzbkklmk".chars().map(|c| c as u8).collect();
         assert_eq!(has_two_pairs(&mal1), false, "should be false: {:?}", mal1);
         assert_eq!(has_two_pairs(&good1), true, "should be true: {:?}", good1);
     }
