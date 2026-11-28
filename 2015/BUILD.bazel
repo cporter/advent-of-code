@@ -24,3 +24,8 @@ aoc_rs(
     8,
     deps = ["@crates//:winnow"],
 )
+
+aoc_rs(
+    9,
+    deps = ["@crates//:petgraph"],
+)
