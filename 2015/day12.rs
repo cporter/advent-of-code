@@ -8,27 +8,16 @@ enum IgnoreRed {
 }
 
 fn walk(value: &Value, ignore_red: &IgnoreRed) -> i64 {
+    let mut sum: i64 = 0;
     match value {
-        Value::Null => 0,
-
-        Value::Bool(_) => 0,
-
-        Value::Number(n) => n.as_i64().unwrap(),
-
-        Value::String(_) => 0,
-
+        Value::Number(n) => sum = n.as_i64().unwrap(),
         Value::Array(arr) => {
-            let mut sum: i64 = 0;
-
             for item in arr {
                 sum += walk(item, ignore_red);
             }
-            sum
         }
 
         Value::Object(obj) => {
-            let mut sum: i64 = 0;
-
             for (_, value) in obj {
                 sum += walk(value, ignore_red);
                 if IgnoreRed::YES == *ignore_red {
@@ -39,9 +28,10 @@ fn walk(value: &Value, ignore_red: &IgnoreRed) -> i64 {
                     }
                 }
             }
-            sum
         }
+        _ => {}
     }
+    sum
 }
 
 fn main() -> Result<()> {
