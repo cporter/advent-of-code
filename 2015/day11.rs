@@ -23,15 +23,14 @@ fn has_seq(chars: &Vec<char>) -> bool {
 }
 
 fn has_two_pairs(chars: &Vec<char>) -> bool {
-    let pairs: Vec<char> = chars
+    chars
         .into_iter()
         .chunk_by(|c| *c)
         .into_iter()
         .map(|(c, group)| (c, group.count()))
         .filter(|(_, count)| *count > 1)
-        .map(|(c, _)| *c)
-        .collect();
-    pairs.len() > 1
+        .count()
+        > 1
 }
 
 const DISALLOWED: [char; 3] = ['i', 'j', 'o'];
