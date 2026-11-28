@@ -32,10 +32,10 @@ fn has_two_pairs(passwd: &Passwd) -> bool {
         .into_iter()
         .chunk_by(|c| *c)
         .into_iter()
-        .map(|(c, group)| (c, group.count()))
-        .filter(|(_, count)| *count > 1)
+        .filter_map(|(_, group)| (group.count() > 1).then_some(()))
+        .take(2)
         .count()
-        > 1
+        == 2
 }
 
 const DISALLOWED: [u8; 3] = ['i' as u8, 'j' as u8, 'o' as u8];
