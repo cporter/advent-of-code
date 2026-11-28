@@ -38,7 +38,7 @@ fn has_two_pairs(passwd: &Passwd) -> bool {
         == 2
 }
 
-const DISALLOWED: [u8; 3] = ['i' as u8, 'j' as u8, 'o' as u8];
+const DISALLOWED: [u8; 3] = *b"ijo";
 fn has_disallowed_letters(passwd: &Passwd) -> bool {
     DISALLOWED.iter().any(|c| passwd.contains(c))
 }
