@@ -28,7 +28,7 @@ fn parse_line(line: &str) -> Result<Score> {
 
 type SeatMap = HashMap<String, HashMap<String, i32>>;
 
-fn score(order: &Vec<String>, seatmap: &SeatMap) -> i32 {
+fn score(order: &Vec<&String>, seatmap: &SeatMap) -> i32 {
     let n = order.len() - 1;
 
     (0..n)
@@ -45,6 +45,8 @@ fn score(order: &Vec<String>, seatmap: &SeatMap) -> i32 {
         .sum()
 }
 
+const HOST: &str = "Sir Not Appearing In This List";
+
 fn main() -> Result<()> {
     let mut seating: SeatMap = SeatMap::new();
     for line in read_stdin()?.lines() {
@@ -58,12 +60,28 @@ fn main() -> Result<()> {
     let n = folks.len();
     let mut part1: i32 = 0;
 
-    for perm in folks.into_iter().permutations(n) {
+    for perm in folks.iter().permutations(n) {
         let s = score(&perm, &seating);
         part1 = max(s, part1);
     }
 
     println!("part 1: {}", part1);
+
+    let w_host: Vec<String> = folks
+        .iter()
+        .cloned()
+        .chain(std::iter::once(HOST.to_string()))
+        .collect();
+
+    let m = w_host.len();
+    let mut part2: i32 = 0;
+
+    for perm in w_host.iter().permutations(m) {
+        let s = score(&perm, &seating);
+        part2 = max(s, part2);
+    }
+
+    println!("part 2: {}", part2);
 
     Ok(())
 }
