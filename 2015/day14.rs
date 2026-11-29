@@ -1,10 +1,9 @@
 use prelude_rs::*;
 use regex::Regex;
-use std::cmp::{max, min};
+use std::cmp::min;
 
 #[derive(Debug)]
 struct Speed {
-    name: String,
     speed_kms: i32,
     travel: i32,
     wait: i32,
@@ -20,7 +19,6 @@ fn parse_line(line: &str) -> Result<Speed> {
 
     let cap = re.captures(line).context("Could not parse line")?;
     Ok(Speed {
-        name: cap[1].to_string(),
         speed_kms: cap[2].parse::<i32>()?,
         travel: cap[3].parse::<i32>()?,
         wait: cap[4].parse::<i32>()?,
@@ -39,8 +37,6 @@ fn eval(speed: &Speed, d: i32) -> i32 {
 }
 
 fn main() -> Result<()> {
-    let mut part1: i32 = 0;
-
     let mut deer: Vec<Speed> = read_stdin()?
         .lines()
         .filter_map(|line| parse_line(line).ok())
@@ -49,7 +45,6 @@ fn main() -> Result<()> {
     for i in 1..=P1TIME {
         for speed in &mut deer {
             speed.current = eval(&speed, i);
-            part1 = max(part1, speed.current);
         }
         let current_winner = deer.iter().map(|s| s.current).max().unwrap();
         for speed in &mut deer {
@@ -58,6 +53,8 @@ fn main() -> Result<()> {
             }
         }
     }
+
+    let part1: i32 = deer.iter().map(|s| s.current).max().unwrap();
 
     println!("part 1: {}", part1);
 
