@@ -38,3 +38,5 @@ aoc_rs(
     12,
     deps = ["@crates//:serde_json"],
 )
+
+aoc_rs(13)
