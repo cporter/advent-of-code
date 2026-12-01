@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use winnow::{
     ascii::{digit1, space0, space1},
     combinator::{alt, preceded},

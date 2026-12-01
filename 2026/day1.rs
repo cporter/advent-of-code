@@ -1,5 +1,4 @@
 use prelude_rs::*;
-use std::collections::HashMap;
 
 type Counts = HashMap<i32, i32>;
 

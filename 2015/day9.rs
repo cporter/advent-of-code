@@ -1,7 +1,4 @@
-use itertools::Itertools;
 use prelude_rs::*;
-use regex::Regex;
-use std::collections::HashMap;
 
 use petgraph::graph::{NodeIndex, UnGraph};
 

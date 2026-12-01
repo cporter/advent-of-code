@@ -1,8 +1,5 @@
-use itertools::Itertools;
 use prelude_rs::*;
-use regex::Regex;
 use std::cmp::max;
-use std::collections::HashMap;
 
 #[derive(Debug)]
 struct Score {
