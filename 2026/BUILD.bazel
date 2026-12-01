@@ -1,3 +1,5 @@
 load("//bzl:aoc.bzl", "aoc_rs")
 
 aoc_rs(0)
+
+aoc_rs(1)
