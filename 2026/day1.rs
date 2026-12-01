@@ -14,10 +14,7 @@ fn main() -> Result<()> {
     biggest.sort_by(|a, b| b.1.cmp(a.1));
 
     let part1: i32 = biggest.iter().take(3).map(|(k, _)| *k).product();
-
-    biggest.reverse();
-
-    let part2: i32 = biggest.iter().take(3).map(|(k, _)| *k).product();
+    let part2: i32 = biggest.iter().rev().take(3).map(|(k, _)| *k).product();
 
     println!("Part 1: {}", part1);
     println!("Part 2: {}", part2);
