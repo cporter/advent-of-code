@@ -18,6 +18,7 @@ pub fn read_stdin() -> Result<String> {
 use std::ops::{Index, IndexMut};
 
 pub type Pos = (isize, isize);
+pub type UPos = (usize, usize);
 
 pub const DIRS4: [Pos; 4] = [(-1, 0), (0, 1), (1, 0), (0, -1)]; // N, E, S, W
 pub const DIRS8: [Pos; 8] = [
@@ -57,6 +58,10 @@ impl<T> Grid<T> {
     pub fn get(&self, pos: Pos) -> Option<&T> {
         self.in_bounds(pos)
             .then(|| &self.data[pos.0 as usize * self.cols + pos.1 as usize])
+    }
+
+    pub fn uget(&self, pos: UPos) -> Option<&T> {
+        self.get((pos.0 as isize, pos.1 as isize))
     }
 
     pub fn get_mut(&mut self, pos: Pos) -> Option<&mut T> {
