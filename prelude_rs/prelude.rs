@@ -4,6 +4,7 @@ pub use pathfinding::prelude::{astar, bfs, dijkstra}; // <-- Re-export common it
 pub use regex::Regex;
 pub use rustc_hash::{FxHashMap, FxHashSet};
 pub use std::collections::HashMap;
+pub use std::collections::HashSet;
 pub use std::sync::LazyLock;
 
 use std::io::Read;
