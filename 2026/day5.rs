@@ -27,7 +27,6 @@ fn buttons(line: String) -> Vec<Button> {
             ret.push(Button::Mul(n));
         } else if let Some(caps) = div.captures(word) {
             let n = caps[1].parse().unwrap();
-            println!("DIV {}", n);
             ret.push(Button::Div(n));
         } else if let Some(caps) = xform.captures(word) {
             ret.push(Button::Xform(caps[1].to_string(), caps[2].to_string()));
@@ -53,8 +52,7 @@ fn work(x: i32, b: &Button) -> i32 {
     }
 }
 
-fn main() -> Result<()> {
-    let bs: Vec<Button> = buttons(read_stdin()?);
+fn part_one(bs: &Vec<Button>) -> i32 {
     let mut p1: HashSet<i32> = HashSet::new();
 
     p1.insert(0);
@@ -70,9 +68,37 @@ fn main() -> Result<()> {
         }
     }
 
-    let part1: i32 = p1.iter().sum();
+    p1.iter().sum()
+}
+
+fn part_two(bs: &Vec<Button>) -> i32 {
+    let mut q: VecDeque<i32> = VecDeque::new();
+    let mut seen: HashSet<i32> = HashSet::new();
+    q.push_back(0);
+
+    while !q.is_empty() {
+        if let Some(x) = q.pop_front() {
+            for b in bs {
+                let y = work(x, b);
+                if y < 10000 && !seen.contains(&y) {
+                    seen.insert(y);
+                    q.push_back(y);
+                }
+            }
+        }
+    }
+    seen.iter().sum()
+}
+
+fn main() -> Result<()> {
+    let bs: Vec<Button> = buttons(read_stdin()?);
+
+    let part1: i32 = part_one(&bs);
 
     println!("part 1: {}", part1);
+
+    let part2: i32 = part_two(&bs);
+    println!("part 2: {}", part2);
 
     Ok(())
 }
